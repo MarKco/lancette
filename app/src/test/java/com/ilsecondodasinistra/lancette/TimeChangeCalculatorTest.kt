@@ -6,7 +6,7 @@ import java.util.Calendar
 
 class TimeChangeCalculatorTest {
     @Test
-    fun `calcola i prossimi 4 cambi dell'ora a partire da una data qualsiasi`() {
+    fun `calcola i prossimi 5 cambi dell'ora a partire da una data qualsiasi`() {
         val calculator = TimeChangeCalculator()
         val baseDate = Calendar.getInstance().apply {
             set(Calendar.YEAR, 2026)
@@ -18,8 +18,8 @@ class TimeChangeCalculatorTest {
             set(Calendar.MILLISECOND, 0)
         }
         val events = calculator.getTimeChanges(baseDate)
-        // Verifica che i primi 4 eventi siano i prossimi cambi
-        assertEquals(4, events.next.size)
+        // Verifica che i primi eventi siano i prossimi cambi
+        assertEquals(5, events.next.size)
         // Primo evento: 29 marzo 2026 (ultima domenica di marzo)
         assertCalendarEquals(2026, 3, 29, events.next[0].date)
         assertEquals(TimeChangeType.LEGALE, events.next[0].type)
@@ -32,6 +32,8 @@ class TimeChangeCalculatorTest {
         assertCalendarEquals(2027, 3, 28, events.next[2].date)
         // Quarto evento: 31 ottobre 2027
         assertCalendarEquals(2027, 10, 31, events.next[3].date)
+        // Quinto evento: 26 marzo 2028
+        assertCalendarEquals(2028, 3, 26, events.next[4].date)
     }
 
     private fun assertCalendarEquals(year: Int, month: Int, day: Int, cal: Calendar) {
@@ -41,7 +43,7 @@ class TimeChangeCalculatorTest {
     }
 
     @Test
-    fun `calcola gli ultimi 4 cambi dell'ora rispetto a una data`() {
+    fun `calcola gli ultimi 5 cambi dell'ora rispetto a una data`() {
         val calculator = TimeChangeCalculator()
         val baseDate = Calendar.getInstance().apply {
             set(Calendar.YEAR, 2026)
@@ -53,13 +55,12 @@ class TimeChangeCalculatorTest {
             set(Calendar.MILLISECOND, 0)
         }
         val events = calculator.getTimeChanges(baseDate)
-        // Verifica che gli ultimi 4 eventi siano corretti
-        assertEquals(4, events.previous.size)
+        // Verifica che gli ultimi eventi siano corretti
+        assertEquals(5, events.previous.size)
         // Ultimo evento: 26 ottobre 2025
-        assertCalendarEquals(2025, 10, 26, events.previous[3].date)
+        assertCalendarEquals(2025, 10, 26, events.previous[4].date)
         // Penultimo evento: 30 marzo 2025
-        assertCalendarEquals(2025, 3, 30, events.previous[2].date)
-        // ...
+        assertCalendarEquals(2025, 3, 30, events.previous[3].date)
     }
 
     @Test

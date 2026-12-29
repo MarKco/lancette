@@ -34,6 +34,8 @@ android {
         compose = true
         buildConfig = true
     }
+    // I test dei ViewModel creano un'Application vuota
+    testOptions.unitTests.isReturnDefaultValues = true
 }
 
 dependencies {
@@ -50,7 +52,7 @@ dependencies {
     implementation("androidx.work:work-runtime-ktx:2.10.0")
 
     testImplementation(libs.junit)
-    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.7.3")
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0")
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))

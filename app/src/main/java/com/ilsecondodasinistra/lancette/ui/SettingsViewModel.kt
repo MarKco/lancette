@@ -18,7 +18,9 @@ class SettingsViewModel(
     application: Application,
     private val getSettingsUseCase: GetSettingsUseCase,
     private val setSettingsUseCase: SetSettingsUseCase,
-    private val getTimeChangesUseCase: GetTimeChangesUseCase
+    private val getTimeChangesUseCase: GetTimeChangesUseCase,
+    /** Schedula o cancella gli allarmi secondo le impostazioni; un test ne passa uno finto. */
+    private val rescheduleAlarms: suspend () -> Unit = { AlarmSchedulerHelper(application).rescheduleAll() }
 ) : AndroidViewModel(application) {
 
     private val _x = MutableStateFlow<Int?>(null)
@@ -145,7 +147,7 @@ class SettingsViewModel(
     }
     
     private suspend fun reschedule() {
-        AlarmSchedulerHelper(getApplication()).rescheduleAll()
+        rescheduleAlarms()
         updateScheduledTimes()
     }
 }

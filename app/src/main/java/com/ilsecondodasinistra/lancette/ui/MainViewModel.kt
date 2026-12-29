@@ -15,7 +15,9 @@ import java.util.Calendar
 class MainViewModel(
     application: Application,
     private val getTimeChangesUseCase: GetTimeChangesUseCase,
-    private val getSettingsUseCase: GetSettingsUseCase
+    private val getSettingsUseCase: GetSettingsUseCase,
+    /** Schedula o cancella gli allarmi secondo le impostazioni; un test ne passa uno finto. */
+    private val rescheduleAlarms: suspend () -> Unit = { AlarmSchedulerHelper(application).rescheduleAll() }
 ) : AndroidViewModel(application) {
 
     private val _timeChanges = MutableStateFlow<TimeChangeResult?>(null)
@@ -37,8 +39,7 @@ class MainViewModel(
         
         viewModelScope.launch {
             getSettingsUseCase.setGlobalNotificationsEnabled(newState)
-            // Schedula o cancella gli allarmi tramite l'helper
-            AlarmSchedulerHelper(getApplication()).rescheduleAll()
+            rescheduleAlarms()
         }
     }
 }
