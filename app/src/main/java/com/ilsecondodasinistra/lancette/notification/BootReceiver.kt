@@ -12,8 +12,14 @@ class BootReceiver : BroadcastReceiver() {
         if (intent.action == Intent.ACTION_BOOT_COMPLETED || intent.action == Intent.ACTION_MY_PACKAGE_REPLACED) {
             // Riprogrammiamo tutte le notifiche salvate in un colpo solo
             val helper = AlarmSchedulerHelper(context)
+            // goAsync: senza, appena onReceive ritorna Android può chiudere il processo a metà lavoro
+            val pending = goAsync()
             CoroutineScope(Dispatchers.IO).launch {
-                helper.rescheduleAll()
+                try {
+                    helper.rescheduleAll()
+                } finally {
+                    pending.finish()
+                }
             }
         }
     }
